@@ -173,6 +173,9 @@
   .kv dt { color: var(--muted); }
   .kv dd { margin: 0; }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; border: 1px solid #fff; font-size: 11.5px; margin-bottom: 8px; }
+  /* home system: a house before its name */
+  .homem { color: #c9b3ff; font-weight: 700; font-size: 1.2em; line-height: 1; }
+  .badge.homeb { border-color: #c9b3ff; color: #c9b3ff; margin-inline-end: 6px; }
   .neigh-title { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
   .neigh { display: flex; flex-wrap: wrap; gap: 4px; }
   .neigh button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px;
@@ -652,6 +655,10 @@ const I18N = {
     jumpsN: "Jumps: {n}",
     addWp: "Add waypoint",
     removeWp: "Remove from route",
+    routeFrom: "Route from {a}",
+    homeSystem: "Home system",
+    setHome: "Set as home system",
+    unsetHome: "Remove home system",
     clearRoute: "Clear",
     reverseRoute: "Reverse",
     noRoute: "No gate route from {a} to {b}",
@@ -806,6 +813,10 @@ const I18N = {
     jumpsN: "跳跃数：{n}",
     addWp: "添加路径点",
     removeWp: "从航线中移除",
+    routeFrom: "从 {a} 开始航线",
+    homeSystem: "家园星系",
+    setHome: "设为家园星系",
+    unsetHome: "取消家园星系",
     clearRoute: "清除",
     reverseRoute: "反向",
     noRoute: "{a} 到 {b} 之间没有星门航线",
@@ -960,6 +971,10 @@ const I18N = {
     jumpsN: "जंप: {n}",
     addWp: "वेपॉइंट जोड़ें",
     removeWp: "मार्ग से हटाएँ",
+    routeFrom: "{a} से मार्ग",
+    homeSystem: "होम सिस्टम",
+    setHome: "होम सिस्टम बनाएँ",
+    unsetHome: "होम सिस्टम हटाएँ",
     clearRoute: "साफ़ करें",
     reverseRoute: "उलटें",
     noRoute: "{a} से {b} तक गेट से कोई मार्ग नहीं",
@@ -1114,6 +1129,10 @@ const I18N = {
     jumpsN: "Saltos: {n}",
     addWp: "Añadir punto de ruta",
     removeWp: "Quitar de la ruta",
+    routeFrom: "Ruta desde {a}",
+    homeSystem: "Sistema base",
+    setHome: "Marcar como sistema base",
+    unsetHome: "Quitar sistema base",
     clearRoute: "Borrar",
     reverseRoute: "Invertir",
     noRoute: "No hay ruta por portales de {a} a {b}",
@@ -1268,6 +1287,10 @@ const I18N = {
     jumpsN: "Sauts : {n}",
     addWp: "Ajouter un point de passage",
     removeWp: "Retirer de l’itinéraire",
+    routeFrom: "Itinéraire depuis {a}",
+    homeSystem: "Système de base",
+    setHome: "Définir comme système de base",
+    unsetHome: "Retirer le système de base",
     clearRoute: "Effacer",
     reverseRoute: "Inverser",
     noRoute: "Aucun itinéraire par portails de {a} à {b}",
@@ -1422,6 +1445,10 @@ const I18N = {
     jumpsN: "القفزات: {n}",
     addWp: "إضافة نقطة طريق",
     removeWp: "إزالة من المسار",
+    routeFrom: "مسار من {a}",
+    homeSystem: "نظام الموطن",
+    setHome: "تعيين كنظام الموطن",
+    unsetHome: "إلغاء نظام الموطن",
     clearRoute: "مسح",
     reverseRoute: "عكس",
     noRoute: "لا يوجد مسار عبر البوابات من {a} إلى {b}",
@@ -1576,6 +1603,10 @@ const I18N = {
     jumpsN: "Прыжков: {n}",
     addWp: "Добавить путевую точку",
     removeWp: "Убрать из маршрута",
+    routeFrom: "Путь от {a}",
+    homeSystem: "Домашняя система",
+    setHome: "Домашняя система",
+    unsetHome: "Убрать домашнюю систему",
     clearRoute: "Очистить",
     reverseRoute: "Развернуть",
     noRoute: "Нет маршрута по вратам от {a} до {b}",
@@ -1801,6 +1832,7 @@ function draw() {
       ctx.beginPath();
       for (let i = 0; i < N; i++) {
         if (CIDX[i] !== c || FADE[i] !== faded) continue;
+        if (i === homeSystem) continue;   // the home system is a house, drawn by drawHomeIcon
         const x = SX[i], y = SY[i];
         if (x < L || x > R || y < T || y > B) continue;
         ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
@@ -1852,6 +1884,7 @@ function draw() {
     ctx.strokeStyle = `rgba(${JB_COL},.9)`; ctx.lineWidth = 1.5; ctx.stroke();
   }
   if (route.wps.length) drawRoute(r, L, R, T, B);
+  drawHomeIcon(r);   // over the route, so a route from home starts at the house
   for (const [i, col, w] of [[hover, 'rgba(255,255,255,.7)', 1.5], [sel, '#ffffff', 2.2]]) {
     if (i < 0) continue;
     ctx.beginPath(); ctx.arc(SX[i], SY[i], r + 5, 0, 6.2832);
@@ -1931,7 +1964,7 @@ function drawLabels(r, z, grid) {
   if (!labelW) labelW = NAME.map(n => ctx.measureText(n).width);
   const order = [];
   const push = i => { if (i >= 0 && SX[i] > -50 && SX[i] < W + 10 && SY[i] > -10 && SY[i] < H + 20) order.push(i); };
-  push(sel); push(hover); push(F.origin); push(jbDraft);
+  push(sel); push(hover); push(F.origin); push(jbDraft); push(homeSystem);
   route.wps.forEach(push);
   if (z >= 2.5) for (const s of route.segs) s.forEach(push);
   if (sel >= 0) ADJ[sel].forEach(push);
@@ -1947,7 +1980,8 @@ function drawLabels(r, z, grid) {
   ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(7,9,13,.9)'; ctx.lineJoin = 'round';
   for (const i of order) {
     if (placed.has(i)) continue;
-    const x = SX[i] + r + 3, y = SY[i] + 4;
+    const markerHalfWidth = i === homeSystem ? calculateHomeIconSize(r) : r;   // the house is wider than a dot
+    const x = SX[i] + markerHalfWidth + 3, y = SY[i] + 4;
     const forced = i === sel || i === hover || i === F.origin || i === jbDraft;
     if (!grid.tryPlace([x - 1, y - 11, x + labelW[i] + 1, y + 3], forced)) continue;
     placed.add(i);
@@ -2078,11 +2112,14 @@ function pick(px, py, tol = 6) {
 // ---------- hover / selection ----------
 const tip = document.getElementById('tip');
 function secHtml(i) { return `<span class="sec" style="color:${SECCOL[CIDX[i]]}">${secDisp(SEC[i]).toFixed(1)}</span>`; }
+/** A house before the name of the home system, nothing for other systems. @param {number} systemIndex @returns {string} */
+function homeMark(systemIndex) { return systemIndex === homeSystem ? `<span class="homem" title="${t('homeSystem')}">⌂</span> ` : ''; }
 function setHover(i, px, py) {
   canvas.classList.toggle('over-system', i >= 0);
   if (i !== hover) { hover = i; redraw(); }
   if (i < 0) return hideTip();
   tip.innerHTML = `<b>${NAME[i]}</b> ${secHtml(i)}<div class="sub">${D.consts[CON[i]]} · ${D.regions[REG[i]]}</div>` +
+    (i === homeSystem ? `<div><span class="homem">⌂</span> ${t('homeSystem')}</div>` : '') +
     (JOVE[i] ? `<div>◯ ${t('jove')}</div>` : '') +
     (LIVE && LIVE.inc.has(SYSID[i]) ? `<div><span class="inc">◆</span> ${t('incursion')}</div>` : '') +
     (JB_BY_SYS.has(i) ? `<div>${JB_BY_SYS.get(i).map(g => `<span class="jbm" style="color:${jbColor(g)}">»</span> ${NAME[g.a === i ? g.b : g.a]}`).join(', ')}</div>` : '') +
@@ -2102,6 +2139,7 @@ function select(i, fly) {
   if (i < 0) { info.classList.remove('show'); redraw(); return; }
   infoBody.innerHTML =
     `<h2>${NAME[i]} ${secHtml(i)}</h2>` +
+    (i === homeSystem ? `<span class="badge homeb">⌂ ${t('homeSystem')}</span>` : '') +
     (JOVE[i] ? `<span class="badge">${t('jove')}</span>` : '') +
     `<div class="actions"><button class="wpbtn" data-wp="${i}">${route.wps.includes(i) ? '− ' + t('removeWp') : '+ ' + t('addWp')}</button>` +
     (i !== F.origin ? `<button class="jumpbtn" data-jump="${i}">◎ ${t('jumpHere')}</button>` : '') + '</div>' +
@@ -2956,8 +2994,45 @@ function loadRoute() {
   computeRoute();
 }
 function routeChanged() { computeRoute(); saveRoute(); renderRoute(); if (sel >= 0) select(sel, false); redraw(); }
-function addWaypoint(i) { if (route.wps[route.wps.length - 1] !== i) route.wps.push(i); routeChanged(); }
+/** @param {number} systemIndex @returns {void} */
+function addWaypoint(systemIndex) {
+  if (!route.wps.length && homeSystem >= 0) route.wps.push(homeSystem);   // a new route starts from the home system
+  if (route.wps[route.wps.length - 1] !== systemIndex) route.wps.push(systemIndex);
+  routeChanged();
+}
 function removeWaypoint(i) { route.wps = route.wps.filter(x => x !== i); routeChanged(); }
+/** "Route from": drops the current route (home included) and starts a new one here. @param {number} systemIndex @returns {void} */
+function startRouteFrom(systemIndex) { route.wps = [systemIndex]; routeChanged(); }
+
+// ---------- home system: the default first waypoint of every new route ----------
+// Clearing the route removes it from the route, but it stays the home: the next waypoint added starts from it again.
+// Remembered in this browser.
+/** @type {number} index of the home system, -1 when there is none */
+let homeSystem = -1;
+/** @returns {void} */
+function saveHomeSystem() {
+  try { localStorage.setItem('eveMapHome', JSON.stringify(homeSystem >= 0 ? SYSID[homeSystem] : null)); } catch (error) {}
+}
+/** @returns {void} */
+function loadHomeSystem() {
+  try {
+    const savedSystemIndex = BY_SID.get(JSON.parse(localStorage.getItem('eveMapHome') || 'null'));
+    if (savedSystemIndex !== undefined) homeSystem = savedSystemIndex;
+  } catch (error) {}
+}
+/** The current route starts from the new home too, in place of the old home if it started there. @param {number} systemIndex @returns {void} */
+function setHomeSystem(systemIndex) {
+  if (homeSystem >= 0 && route.wps[0] === homeSystem) route.wps.shift();
+  if (route.wps[0] !== systemIndex) route.wps.unshift(systemIndex);
+  homeSystem = systemIndex; saveHomeSystem();
+  routeChanged();
+}
+/** @returns {void} */
+function clearHomeSystem() {
+  if (route.wps[0] === homeSystem) route.wps.shift();
+  homeSystem = -1; saveHomeSystem();
+  routeChanged();
+}
 
 const routeEl = $('route');
 function renderRoute() {
@@ -2975,9 +3050,10 @@ function renderRoute() {
   if (route.jumps && route.risky) sum.push(t('routeRisky').replace('{d}', fmt(route.risky)));
   if (route.shortest < route.jumps) sum.push(t('routeShortest').replace('{s}', fmt(route.shortest)));   // only in 'safe' mode
   $('rtJumps').textContent = sum.join(' · ');
-  $('rtWps').innerHTML = w.map((i, k) =>
-    `<span class="wp">${k === w.length - 1 ? '<span class="plusm">+</span>' : `<span class="sqm" style="background:${SECCOL[CIDX[i]]}"></span>`}` +
-    `<button class="go" data-i="${i}">${k + 1}. ${NAME[i]}</button><button class="rm" data-k="${k}" title="${t('removeWp')}">×</button></span>`).join('');
+  $('rtWps').innerHTML = w.map((systemIndex, waypointPosition) =>
+    `<span class="wp">${waypointPosition === w.length - 1 ? '<span class="plusm">+</span>' : `<span class="sqm" style="background:${SECCOL[CIDX[systemIndex]]}"></span>`}` +
+    `<button class="go" data-i="${systemIndex}">${waypointPosition + 1}. ${homeMark(systemIndex)}${NAME[systemIndex]}</button>` +
+    `<button class="rm" data-k="${waypointPosition}" title="${t('removeWp')}">×</button></span>`).join('');
   // one square per system, coloured by security like the in-game route bar; the destination is a plus
   // an Ansiblex jump is marked with » before the system it lands in
   const cells = [];
@@ -3032,15 +3108,42 @@ function drawRoute(r, L, R, T, B) {
     ctx.fillStyle = SECCOL[CIDX[i]]; ctx.fillRect(x - s, y - s, 2 * s, 2 * s);
     ctx.lineWidth = big ? 1.8 : 1; ctx.strokeStyle = big ? '#ffffff' : 'rgba(7,9,13,.9)'; ctx.strokeRect(x - s, y - s, 2 * s, 2 * s);
   };
-  const done = new Set([fin]);
+  // the home system keeps its house (drawHomeIcon) instead of a square or a plus
+  const done = new Set([fin, homeSystem]);
   for (const s of route.segs) for (const i of s) if (!done.has(i)) { done.add(i); if (!wpSet.has(i) && vis(i)) square(i, false); }
-  for (const i of wpSet) if (i !== fin && vis(i)) square(i, true);   // waypoints you picked: bigger, white edge
-  if (vis(fin)) {   // the destination: a plus
+  for (const waypointSystem of wpSet) {   // waypoints you picked: bigger, white edge
+    if (waypointSystem !== fin && waypointSystem !== homeSystem && vis(waypointSystem)) square(waypointSystem, true);
+  }
+  if (fin !== homeSystem && vis(fin)) {   // the destination: a plus
     const p = Math.max(7, r + 6), x = SX[fin], y = SY[fin];
     ctx.beginPath(); ctx.moveTo(x - p, y); ctx.lineTo(x + p, y); ctx.moveTo(x, y - p); ctx.lineTo(x, y + p);
     ctx.lineCap = 'square'; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(7,9,13,.9)'; ctx.stroke();
     ctx.lineWidth = 3.5; ctx.strokeStyle = '#ffd84d'; ctx.stroke(); ctx.lineCap = 'butt';
   }
+}
+
+// ---------- the home system on the map: a house in place of its dot, filled with its security colour ----------
+/** Half the width of the house (also its height above the centre); a bit bigger than a dot so it is easy to find. @param {number} dotRadius @returns {number} */
+function calculateHomeIconSize(dotRadius) { return Math.max(6, dotRadius + 4); }
+/** @param {number} dotRadius @returns {void} */
+function drawHomeIcon(dotRadius) {
+  if (homeSystem < 0) return;
+  const iconSize = calculateHomeIconSize(dotRadius), centerX = SX[homeSystem], centerY = SY[homeSystem];
+  if (centerX < -iconSize || centerX > W + iconSize || centerY < -iconSize || centerY > H + iconSize) return;
+  const eavesY = centerY - 0.05 * iconSize, floorY = centerY + 0.85 * iconSize, wallHalfWidth = 0.7 * iconSize;
+  ctx.beginPath();
+  ctx.moveTo(centerX, centerY - iconSize);   // roof ridge
+  ctx.lineTo(centerX + iconSize, eavesY); ctx.lineTo(centerX + wallHalfWidth, eavesY); ctx.lineTo(centerX + wallHalfWidth, floorY);
+  ctx.lineTo(centerX - wallHalfWidth, floorY); ctx.lineTo(centerX - wallHalfWidth, eavesY); ctx.lineTo(centerX - iconSize, eavesY);
+  ctx.closePath();
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(7,9,13,.9)'; ctx.stroke();   // dark halo: readable over route lines and other dots
+  ctx.fillStyle = SECCOL[CIDX[homeSystem]]; ctx.fill();
+  if (iconSize >= 8) {   // a door, once the house is big enough to show one
+    const doorWidth = 0.34 * iconSize, doorHeight = 0.5 * iconSize;
+    ctx.fillStyle = 'rgba(7,9,13,.8)'; ctx.fillRect(centerX - doorWidth / 2, floorY - doorHeight, doorWidth, doorHeight);
+  }
+  ctx.lineWidth = 1.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
 }
 
 // an Ansiblex gate as an arc (always bent to the same side, so both directions draw the same curve)
@@ -3092,9 +3195,11 @@ function openCtx(i, x, y) {
     const err = jbSiteError(i);
     jb += `<button data-act="jbfrom" class="ctx-jb"${err ? ' disabled' : ''}>» ${t('jbFromHere')}</button>` + note(err);
   }
-  ctxEl.innerHTML = `<div class="ctx-title">${NAME[i]} ${secHtml(i)}</div>` + draft +
+  ctxEl.innerHTML = `<div class="ctx-title">${homeMark(i)}${NAME[i]} ${secHtml(i)}</div>` + draft +
     `<button data-act="wp">+ ${t('addWp')}</button>` +
+    `<button data-act="from">⚑ ${esc(t('routeFrom').replace('{a}', NAME[i]))}</button>` +
     (route.wps.includes(i) ? `<button data-act="rm">− ${t('removeWp')}</button>` : '') +
+    (i === homeSystem ? `<button data-act="unhome">⌂ ${t('unsetHome')}</button>` : `<button data-act="home">⌂ ${t('setHome')}</button>`) +
     `<button data-act="jump">◎ ${t('jumpHere')}</button>` +
     `<button data-act="info">ⓘ ${t('details')}</button>` + (jb ? `<div class="ctx-sep"></div>${jb}` : '');
   ctxEl.dataset.i = i; ctxEl.hidden = false;
@@ -3110,6 +3215,9 @@ ctxEl.addEventListener('click', e => {
   closeCtx();
   if (act === 'wp') addWaypoint(i);
   else if (act === 'rm') removeWaypoint(i);
+  else if (act === 'from') startRouteFrom(i);
+  else if (act === 'home') setHomeSystem(i);
+  else if (act === 'unhome') clearHomeSystem();
   else if (act === 'jump') setOrigin(i);
   else if (act === 'jbfrom') startJbDraft(i);
   else if (act === 'jbto') connectJb(jbDraft, i);
@@ -3226,6 +3334,7 @@ window.addEventListener('keydown', e => {
 window.addEventListener('resize', () => { closeCtx(); resize(true); });
 loadJb();
 rebuildJb();
+loadHomeSystem();
 loadRoute();
 applyLang();
 resize(false);
