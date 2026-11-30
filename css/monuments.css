@@ -1,0 +1,20 @@
+/* Monuments: filter chips, cards in the system panel, names in lists and suggestions. */
+
+/* monuments: a gold triangle on the map, a card with the story in the system panel */
+.fchip.on.c-mon { border-color: #e8c36a; background: rgba(232,195,106,.14); color: #f6e3b0; }
+.ic-mon { flex: none; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-bottom: 9px solid #e8c36a; }
+.monm { color: #e8c36a; }
+.mons { display: grid; gap: 6px; margin: 0 0 10px; }
+.mon { padding: 7px 9px; border-radius: 7px; border: 1px solid rgba(232,195,106,.35); background: rgba(232,195,106,.06); font-size: 12px; }
+.mon-name { font-weight: 650; color: #f6e3b0; }
+.mon-meta { color: var(--muted); font-size: 11.5px; margin-top: 1px; }
+.mon p { margin: 6px 0 0; line-height: 1.45; overflow-wrap: anywhere; }
+.mon details { margin-top: 4px; border-top: 0; padding-top: 0; }
+.mon summary { color: #e8c36a; font-size: 11.5px; }
+.mon-src { margin-top: 6px; color: var(--muted); font-size: 10.5px; }
+#fList { grid-template-columns: minmax(0, 1fr); }   /* long monument names are cut, they don't widen the panel */
+#fList .fitem { min-width: 0; }
+.fitem .mn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e8c36a; font-size: 11px; }
+.sg .mnm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg .mnm + .rg { flex: none; }

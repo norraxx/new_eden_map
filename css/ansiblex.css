@@ -1,0 +1,68 @@
+/* Ansiblex gates: alliance picker, the gates dialog, the bar shown while a gate is being drawn. */
+
+/* Ansiblex: alliance picker in the route panel, the gates dialog */
+.rt-jb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 6px; font-size: 12px; }
+.rt-jb .jbi { color: var(--jb); flex: none; }
+.rt-jb select { flex: 1; min-width: 0; max-width: 340px; }
+.jsel { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--input); color: var(--text);
+  font: inherit; font-size: 12px; outline: none; }
+.jsel:focus { border-color: var(--accent); }
+.jsel option, .jsel optgroup { background: #0d1119; }
+.jbm { color: var(--jb); font-weight: 800; font-size: 12px; line-height: 11px; margin: 0 1px; }
+.jbgate { display: block; }
+#jbDlg { width: min(480px, calc(100vw - 20px)); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow: auto;
+  padding: 16px; background: #0d1119; color: var(--text); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+#jbDlg::backdrop { background: rgba(0,0,0,.55); }
+#jbDlg h2 { margin: 0 0 6px; margin-inline-end: 34px; font-size: 17px; font-weight: 650; }
+#jbDlg h3 { margin: 0; font-size: 13px; font-weight: 650; }
+#jbDlg .close { position: absolute; top: 10px; inset-inline-end: 10px; width: 28px; height: 28px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
+#jbDlg .close:hover { background: var(--hover); color: var(--text); }
+#jbDlg p { margin: 0; }
+#jbDlg textarea { width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--input);
+  color: var(--text); font: inherit; font-size: 12px; outline: none; }
+#jbDlg textarea { resize: vertical; min-height: 120px; font-family: ui-monospace, Consolas, monospace; }
+#jbDlg textarea:focus { border-color: var(--accent); }
+#jbDlg .actions { margin: 0; align-items: center; }
+.jb-field { display: grid; gap: 4px; margin-top: 10px; }
+.jb-field[hidden] { display: none; }
+.jb-status { margin-top: 8px; font-size: 12px; }
+.jb-sec { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
+.jb-sec .jb-field { margin-top: 0; }
+.jb-msg { font-size: 12px; color: var(--muted); }
+.jb-msg:empty { display: none; }
+.jb-msg.err { color: #e5a07b; } .jb-msg.ok { color: #4cc38a; }
+/* typing a gate: From (a chip once chosen) » To, with suggestions under the row */
+.jb-add { position: relative; display: flex; align-items: center; gap: 6px; }
+.tok { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 34px; padding: 3px; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--input); }
+.tok:focus-within { border-color: var(--accent); }
+.tok input { flex: 1; min-width: 0; padding: 4px 6px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 12px; outline: none; }
+.tok input[hidden] { display: none; }
+.tchip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 3px 3px 8px; border-radius: 5px;
+  border: 1px solid rgba(94,224,255,.55); background: rgba(94,224,255,.12); color: #d2f6ff; font-weight: 650; font-size: 12px; }
+.tchip[hidden] { display: none; }
+.tchip .tx { border: 0; background: none; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.tchip .tx:hover { color: var(--text); }
+.jb-sug { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5; padding: 4px; display: none;
+  background: #0d1119; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+.jb-sug.open { display: block; }
+/* saved gates as cards: click a system to show it on the map */
+.jb-list { display: grid; gap: 4px; max-height: 280px; overflow: auto; }
+.jbrow { display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 6px; border-radius: 7px; background: var(--input);
+  border: 1px solid var(--border); border-inline-start-width: 3px; font-size: 12px; }
+.jsys { display: inline-flex; align-items: center; gap: 6px; padding: 3px 7px; border: 0; border-radius: 5px; background: transparent;
+  color: var(--text); font: inherit; font-weight: 650; cursor: pointer; white-space: nowrap; }
+.jsys:hover, .jsys:focus-visible { background: var(--hover); color: var(--accent); outline: none; }
+.jmeta { flex: 1; min-width: 0; text-align: end; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jx { flex: none; border: 0; background: none; color: var(--muted); font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 5px; }
+.jx:hover { color: #ff7b7b; background: var(--hover); }
+.jb-textbody { display: grid; gap: 8px; margin-top: 8px; }
+.jbbtn { border-color: rgba(94,224,255,.55); background: rgba(94,224,255,.08); color: #b5f0ff; }
+.jbbtn:hover { background: rgba(94,224,255,.16); }
+/* the bar at the top while a gate is being drawn by hand */
+#jbDraftBar { top: 16px; left: 50%; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 8px;
+  max-width: calc(100vw - 32px); padding: 8px 8px 8px 14px; border-color: rgba(94,224,255,.55); color: #c4f4ff; font-size: 12.5px; }
+#jbDraftBar[hidden] { display: none; }
+#jbDraftBar .gb-x { position: static; flex: none; }

@@ -1,0 +1,39 @@
+/* Phones (up to 640 px): must stay the last stylesheet, it overrides the rules above. */
+
+/* phones: the left panel folds down to title + search, the system panel and the route sit at the bottom */
+@media (max-width: 640px) {
+  #controls { top: 10px; left: 10px; right: 76px; width: auto; padding: 10px 12px 8px; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+  #controls.collapsed { overflow: visible; }
+  #controls.collapsed .ctl-more { display: none; }
+  #controls h1 { font-size: 15px; margin-bottom: 6px; }
+  .ctl-toggle { display: block; flex: none; width: 34px; height: 30px; margin: -4px -4px 0 0; border: 1px solid var(--border); border-radius: 7px;
+    background: var(--input); color: var(--text); font-size: 16px; cursor: pointer; }
+  #lang { top: 10px; right: 10px; }
+  #langBtn { padding: 0 10px; gap: 6px; height: 40px; }
+  #langBtn .name, #langBtn .caret { display: none; }
+  #langBtn .code { display: inline; }
+  #zoom { bottom: auto; top: 60px; right: 10px; }
+  #zoom button { width: 44px; height: 42px; }
+  #info { top: auto; bottom: 10px; right: 10px; left: 10px; width: auto; max-height: 55vh; max-height: 55dvh; z-index: 5; }
+  #route { left: 10px; right: 10px; bottom: 10px; max-width: none; max-height: 35vh; }
+  body.info-open #route { display: none; }
+  .fchip { padding: 6px 11px; font-size: 12.5px; }
+  .fbody input[type=number], .fbody select { padding: 9px 10px; font-size: 16px; }   /* 16px stops iOS zooming into inputs */
+  .search input { font-size: 16px; padding: 9px 10px; }
+  label.opt { padding: 6px 0; }
+  .neigh button, .wpbtn, .jumpbtn { padding: 7px 11px; }
+  .rt-strip button { width: 14px; height: 14px; }
+  #fList { max-height: 40vh; }
+  .fitem { padding: 8px 6px; }
+  .jsel, #jbDlg textarea { font-size: 16px; padding: 8px 10px; }
+  .tok input { font-size: 16px; }
+  .secrange { height: 28px; margin-inline: 10px; }
+  .sr-track { top: 11px; }
+  .secrange input[type=range] { height: 28px; left: -10px; width: calc(100% + 20px); }
+  .secrange input[type=range]::-webkit-slider-runnable-track { height: 28px; }
+  .secrange input[type=range]::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: 4px; }
+  .jsys { padding: 6px 8px; }
+  .jx { padding: 6px 8px; }
+  #jbDraftBar { top: auto; bottom: 10px; left: 10px; right: 10px; transform: none; max-width: none; z-index: 6; }
+  #jbDlg { padding: 14px; }
+}

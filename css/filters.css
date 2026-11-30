@@ -1,0 +1,51 @@
+/* Filters: jump range, chips, the security slider, number inputs, the list of matching systems. */
+
+.fcount { color: var(--accent); margin-inline-start: 6px; }
+.jump { display: grid; gap: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,184,77,.4);
+  background: rgba(255,184,77,.06); }
+.jtitle { color: #ffcf8a; font-weight: 600; }
+.forigin { font-size: 12px; }
+.forigin b { color: #ffcf8a; }
+.fnote { color: var(--muted); font-size: 11px; line-height: 1.35; }
+.jumpbtn { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid rgba(255,184,77,.55); background: rgba(255,184,77,.08); color: #ffcf8a; font: inherit; font-size: 12px; cursor: pointer; }
+.jumpbtn:hover { background: rgba(255,184,77,.16); }
+.ok-c { color: #4cc38a; } .bad-c { color: #e5a07b; }
+.fbody { display: grid; gap: 10px; margin: 8px 0 4px; }
+.flabel { display: block; color: var(--muted); font-size: 11.5px; margin-bottom: 4px; }
+.fchips { display: flex; flex-wrap: wrap; gap: 4px; }
+.fchip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--border);
+  background: var(--input); color: var(--muted); font: inherit; font-size: 11.5px; cursor: pointer; }
+.fchip:hover { color: var(--text); }
+.fchip.on { color: var(--text); border-color: var(--accent); background: rgba(111,168,255,.16); }
+.ftwo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* security range: two thumbs over one track coloured like the in-game security scale */
+.secrange { position: relative; height: 22px; margin: 10px 7px 0; }
+.sr-track { position: absolute; left: 0; right: 0; top: 8px; height: 6px; border-radius: 3px; overflow: hidden; }
+.sr-out { position: absolute; top: 0; bottom: 0; background: rgba(7,9,13,.78); }
+#srOutL { left: 0; } #srOutR { right: 0; }
+.secrange input[type=range] { position: absolute; top: 0; left: -7px; width: calc(100% + 14px); height: 22px; margin: 0; padding: 0;
+  background: none; pointer-events: none; -webkit-appearance: none; appearance: none; outline: none; }
+.secrange input[type=range]::-webkit-slider-runnable-track { height: 22px; background: transparent; }
+.secrange input[type=range]::-moz-range-track { background: transparent; }
+.secrange input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 14px; height: 14px; margin-top: 4px;
+  border-radius: 50%; background: #e8eef8; border: 2px solid #07090d; box-shadow: 0 0 0 1px #5a6578; cursor: grab; }
+.secrange input[type=range]::-moz-range-thumb { pointer-events: auto; width: 10px; height: 10px; border-radius: 50%; background: #e8eef8;
+  border: 2px solid #07090d; box-shadow: 0 0 0 1px #5a6578; cursor: grab; }
+.secrange input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
+.secrange input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--accent); }
+.sr-vals { display: flex; justify-content: space-between; margin-top: 2px; font-size: 11.5px; font-weight: 700; }
+.fbody input[type=number], .fbody select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--input); color: var(--text); font: inherit; font-size: 12px; outline: none; }
+.fbody input[type=number]:focus, .fbody select:focus { border-color: var(--accent); }
+.fbody select:disabled { color: var(--muted); }
+.fbody option { background: #0d1119; }
+.fres { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+.linkbtn { border: 0; background: none; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; padding: 0; }
+#fListBox { margin-top: 0; border-top: 0; padding-top: 0; }
+#fList { max-height: 190px; overflow: auto; margin-top: 6px; display: grid; gap: 1px; }
+.fitem { display: flex; align-items: center; gap: 7px; padding: 4px 6px; border: 0; border-radius: 5px; background: transparent;
+  color: var(--text); font: inherit; font-size: 12px; cursor: pointer; text-align: start; }
+.fitem:hover { background: var(--hover); }
+.fitem .jr { flex: none; width: 8px; height: 8px; border: 1.5px solid #fff; border-radius: 50%; }
+.fitem .rg { margin-inline-start: auto; color: var(--muted); font-size: 11px; white-space: nowrap; }

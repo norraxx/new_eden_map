@@ -1,0 +1,19 @@
+/* On/off chips of the map layers and the delayed help tips (data-tip). */
+
+/* on/off chips for map layers, tinted like what they draw */
+.mapopt { margin-bottom: 4px; }
+.mapopts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.fchip.on.c-inc { border-color: var(--inc); background: rgba(166,196,58,.16); color: #dcef9a; }
+.fchip.on.c-jb { border-color: var(--jb); background: rgba(94,224,255,.12); color: #c4f4ff; }
+.fchip.on.c-jove { border-color: rgba(255,255,255,.75); background: rgba(255,255,255,.09); }
+.fchip.on.c-terr { border-color: #9cc4ff; background: rgba(45,91,176,.35); color: #d6e6ff; }
+.ic-terr { flex: none; width: 10px; height: 8px; border-radius: 4px; background: rgba(45,91,176,.8); border: 1px solid #9cc4ff; }
+#rtTerr { flex: none; color: var(--muted); }
+.fchip.dep { opacity: .5; }   /* "dim the rest" while observatories are hidden: it has no effect */
+.ic-ring { flex: none; width: 9px; height: 9px; border: 1.5px solid #fff; border-radius: 50%; }
+.ic-dia { flex: none; width: 7px; height: 7px; margin: 0 1px; border: 1.5px solid var(--inc); transform: rotate(45deg); }
+.ic-arc { flex: none; }
+.gear { margin-inline-start: 4px; }
+#htip { position: fixed; z-index: 40; max-width: 280px; padding: 7px 10px; border-radius: 7px; background: #0d1119;
+  border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,.55); font-size: 12px; line-height: 1.4;
+  pointer-events: none; display: none; }
